@@ -1,0 +1,466 @@
+/* RetroTherm Weather App Styles */
+/* Skeuomorphic thermometer with dual temperature scales */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Temperature range constants for CSS calculations */
+    --min-temp: -40;
+    --max-temp: 50;
+    --temp-range: 90;
+
+    /* Thermometer dimensions */
+    --tube-height: 400px;
+    --tube-width: 40px;
+    --bulb-size: 70px;
+
+    /* Colors */
+    --mercury-red: #e63946;
+    --mercury-bright: #ff4d5a;
+    --glass-color: rgba(200, 220, 235, 0.4);
+    --glass-highlight: rgba(255, 255, 255, 0.6);
+    --background-neutral: #2c3e50;
+    --background-cold: #1a3a5c;
+    --background-warm: #5c3a1a;
+    --background-hot: #6b2020;
+    --text-color: #ecf0f1;
+    --text-shadow: rgba(0, 0, 0, 0.5);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--background-neutral);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: background 0.5s ease;
+}
+
+/* Background changes based on weather conditions */
+body.cold {
+    background: var(--background-cold);
+}
+
+body.warm {
+    background: linear-gradient(135deg, var(--background-neutral) 0%, var(--background-warm) 100%);
+}
+
+body.hot {
+    background: linear-gradient(135deg, var(--background-warm) 0%, var(--background-hot) 100%);
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    max-width: 600px;
+    width: 100%;
+}
+
+/* Search Section */
+.search-section {
+    text-align: center;
+    width: 100%;
+}
+
+.app-title {
+    color: var(--text-color);
+    font-size: 2.5rem;
+    font-weight: 300;
+    letter-spacing: 3px;
+    text-shadow: 2px 2px 4px var(--text-shadow);
+    margin-bottom: 20px;
+}
+
+.search-bar {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+#location-input {
+    padding: 12px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 25px;
+    width: 300px;
+    max-width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    outline: none;
+    transition: box-shadow 0.3s ease;
+}
+
+#location-input:focus {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+#search-button {
+    padding: 12px 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 25px;
+    background: var(--mercury-red);
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+#search-button:hover {
+    background: var(--mercury-bright);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+#search-button:active {
+    transform: translateY(0);
+}
+
+.error-message {
+    color: #ff6b6b;
+    font-size: 0.95rem;
+    margin-top: 15px;
+    min-height: 24px;
+    text-shadow: 1px 1px 2px var(--text-shadow);
+    font-weight: 500;
+}
+
+.location-display {
+    color: var(--text-color);
+    font-size: 1.1rem;
+    margin-top: 10px;
+    min-height: 28px;
+    text-shadow: 1px 1px 2px var(--text-shadow);
+}
+
+/* Thermometer Container */
+.thermometer-container {
+    display: flex;
+    align-items: flex-end;
+    gap: 15px;
+    padding: 20px;
+}
+
+/* Temperature Scales */
+.scale {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: calc(var(--tube-height) + var(--bulb-size) / 2);
+}
+
+.scale-label {
+    color: var(--text-color);
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 2px var(--text-shadow);
+}
+
+.tick-marks {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: var(--tube-height);
+    position: relative;
+}
+
+.tick {
+    display: flex;
+    align-items: center;
+    height: 2px;
+    position: relative;
+}
+
+.scale-celsius .tick {
+    flex-direction: row-reverse;
+}
+
+.scale-fahrenheit .tick {
+    flex-direction: row;
+}
+
+.tick::before {
+    content: '';
+    display: block;
+    background: var(--text-color);
+    height: 2px;
+}
+
+.tick.major::before {
+    width: 20px;
+}
+
+.tick.minor::before {
+    width: 10px;
+    opacity: 0.6;
+}
+
+.tick span {
+    color: var(--text-color);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-shadow: 1px 1px 2px var(--text-shadow);
+    white-space: nowrap;
+}
+
+.scale-celsius .tick span {
+    margin-right: 8px;
+}
+
+.scale-fahrenheit .tick span {
+    margin-left: 8px;
+}
+
+.tick.zero span {
+    color: #7fdbff;
+    font-weight: 700;
+}
+
+/* Thermometer Body */
+.thermometer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+/* Glass Tube */
+.glass-tube {
+    width: var(--tube-width);
+    height: var(--tube-height);
+    background: var(--glass-color);
+    border-radius: calc(var(--tube-width) / 2);
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+        inset 2px 2px 10px rgba(0, 0, 0, 0.2),
+        inset -2px -2px 10px rgba(255, 255, 255, 0.1),
+        0 0 20px rgba(0, 0, 0, 0.3);
+    border: 3px solid rgba(180, 200, 220, 0.5);
+}
+
+.tube-highlight {
+    position: absolute;
+    top: 0;
+    left: 5px;
+    width: 8px;
+    height: 100%;
+    background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0.4),
+        transparent
+    );
+    border-radius: 4px;
+}
+
+/* Mercury Column */
+.mercury-column {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 0%;
+    background: linear-gradient(
+        to right,
+        #c0392b 0%,
+        var(--mercury-red) 30%,
+        var(--mercury-bright) 50%,
+        var(--mercury-red) 70%,
+        #c0392b 100%
+    );
+    border-radius: 10px 10px 0 0;
+    transition: height 1s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow:
+        inset 2px 0 5px rgba(255, 255, 255, 0.3),
+        inset -2px 0 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Extreme heat animation */
+.mercury-column.extreme-heat {
+    animation: pulse-heat 1s ease-in-out infinite;
+    background: linear-gradient(
+        to right,
+        #d63031 0%,
+        #ff4757 30%,
+        #ff6b81 50%,
+        #ff4757 70%,
+        #d63031 100%
+    );
+}
+
+@keyframes pulse-heat {
+    0%, 100% {
+        box-shadow:
+            inset 2px 0 5px rgba(255, 255, 255, 0.3),
+            inset -2px 0 5px rgba(0, 0, 0, 0.2),
+            0 0 10px rgba(255, 71, 87, 0.5);
+    }
+    50% {
+        box-shadow:
+            inset 2px 0 5px rgba(255, 255, 255, 0.5),
+            inset -2px 0 5px rgba(0, 0, 0, 0.1),
+            0 0 25px rgba(255, 71, 87, 0.8);
+    }
+}
+
+/* Bulb */
+.bulb {
+    width: var(--bulb-size);
+    height: var(--bulb-size);
+    background: var(--glass-color);
+    border-radius: 50%;
+    position: relative;
+    margin-top: -15px;
+    box-shadow:
+        inset 3px 3px 15px rgba(0, 0, 0, 0.2),
+        inset -3px -3px 15px rgba(255, 255, 255, 0.1),
+        0 5px 25px rgba(0, 0, 0, 0.4);
+    border: 3px solid rgba(180, 200, 220, 0.5);
+    overflow: hidden;
+}
+
+.bulb-highlight {
+    position: absolute;
+    top: 8px;
+    left: 12px;
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.5) 0%,
+        transparent 70%
+    );
+    border-radius: 50%;
+}
+
+.bulb-liquid {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50px;
+    height: 50px;
+    background: radial-gradient(
+        circle,
+        var(--mercury-bright) 0%,
+        var(--mercury-red) 60%,
+        #c0392b 100%
+    );
+    border-radius: 50%;
+    box-shadow:
+        inset 3px 3px 10px rgba(255, 255, 255, 0.3),
+        inset -3px -3px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Temperature Display */
+.temperature-display {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+    min-height: 60px;
+}
+
+.temp-value {
+    color: var(--text-color);
+    font-size: 2rem;
+    font-weight: 300;
+    text-shadow: 2px 2px 4px var(--text-shadow);
+    background: rgba(0, 0, 0, 0.2);
+    padding: 10px 25px;
+    border-radius: 10px;
+    min-width: 140px;
+    text-align: center;
+}
+
+.temp-value:empty {
+    display: none;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    :root {
+        --tube-height: 300px;
+        --tube-width: 32px;
+        --bulb-size: 56px;
+    }
+
+    .app-title {
+        font-size: 2rem;
+    }
+
+    #location-input {
+        width: 100%;
+    }
+
+    .search-bar {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #search-button {
+        width: 200px;
+    }
+
+    .tick span {
+        font-size: 0.75rem;
+    }
+
+    .temp-value {
+        font-size: 1.5rem;
+        padding: 8px 20px;
+        min-width: 120px;
+    }
+
+    .thermometer-container {
+        gap: 10px;
+    }
+}
+
+@media (max-width: 400px) {
+    :root {
+        --tube-height: 250px;
+        --tube-width: 28px;
+        --bulb-size: 48px;
+    }
+
+    .app-title {
+        font-size: 1.6rem;
+    }
+
+    .scale-label {
+        font-size: 1rem;
+    }
+
+    .tick.major::before {
+        width: 15px;
+    }
+
+    .tick.minor::before {
+        width: 7px;
+    }
+
+    .tick span {
+        font-size: 0.65rem;
+    }
+
+    .scale-celsius .tick span {
+        margin-right: 5px;
+    }
+
+    .scale-fahrenheit .tick span {
+        margin-left: 5px;
+    }
+}
